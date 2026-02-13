@@ -1,0 +1,51 @@
+<Window x:Class="Telhai.DotNet.PlayerProject.SongEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Edit Song" Height="450" Width="420"
+        Background="#222" Foreground="White" WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Song basic metadata fields -->
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Title"/>
+            <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+            <TextBlock Text="Artist"/>
+            <TextBox Text="{Binding Artist, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+            <TextBlock Text="Album"/>
+            <TextBox Text="{Binding Album, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5"/>
+        </StackPanel>
+
+        <!-- Images list heading -->
+        <TextBlock Grid.Row="1" Text="Images" Margin="0,10,0,5"/>
+
+        <!-- List of additional images with preview and file name -->
+        <ListBox Grid.Row="2"
+                 ItemsSource="{Binding AdditionalImages}"
+                 SelectedItem="{Binding SelectedImage}"
+                 Background="#333"
+                 Foreground="White">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                        <Image Source="{Binding}" Width="40" Height="40" Stretch="UniformToFill"/>
+                        <TextBlock Text="{Binding}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Buttons row for managing images and saving -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Content="Add Image" Command="{Binding AddImageCommand}" Margin="5"/>
+            <Button Content="Remove Selected" Command="{Binding RemoveImageCommand}" Margin="5"/>
+            <Button Content="Save" Command="{Binding SaveCommand}" Margin="5"/>
+            <Button Content="Cancel" Command="{Binding CancelCommand}" Margin="5"/>
+        </StackPanel>
+    </Grid>
+</Window>

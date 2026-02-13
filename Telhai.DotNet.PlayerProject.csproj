@@ -8,4 +8,11 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <!-- Ensure that the default cover image is copied alongside the executable so it can be loaded at runtime -->
+  <ItemGroup>
+    <Content Include="Assets\default_cover.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>
