@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Telhai.DotNet.PlayerProject")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e0080f64fb1a7f2d7f0c2f656e9019c9cc50e1c4")]
 [assembly: System.Reflection.AssemblyProductAttribute("Telhai.DotNet.PlayerProject")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Telhai.DotNet.PlayerProject")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
